@@ -1,0 +1,52 @@
+﻿@page "/attendance";
+
+@if (this.isPageLoading)
+{
+    <Spin Indicator="antIcon" Size="SpinSize.Large" />
+}
+else
+{
+    <main>
+        <div class="card">
+
+            <div class="my-3">
+
+                <span>Date : @dateToday </span>
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-flex flex-row justify-content-between">
+
+                    <div class="border border-2 border-primary"> Time In: @this.ClockInTime</div>
+                    <div class="border border-2 border-primary"> Time Out: @this.ClockOutTime</div>
+                </div>
+
+            </div>
+        </div>
+
+        <Modal Title=@_modalTitle
+               Visible="@this._visible"
+               OnOk="@OnConfirm"
+               OnCancel="@OnCancel"
+               ConfirmLoading="@_isConfirmLoading">
+        </Modal>
+
+        @if (this.IsShowClockOut)
+        {
+            <button onclick=@OnClockOut title="Clock out">
+                <span class="oi oi-list-rich" aria-hidden="true"></span> Clock out
+            </button>
+        }
+        else if (this.IsShowClockIn)
+        {
+            <button onclick=@OnClockIn title="Clock in">
+                <span class="oi oi-list-rich" aria-hidden="true"></span> Clock in
+            </button>
+        }
+    </main>
+}
+
+@code{
+    RenderFragment antIcon = @<Icon Type="@IconType.Outline.Loading" Style="font-size: 24px" Spin />;
+}

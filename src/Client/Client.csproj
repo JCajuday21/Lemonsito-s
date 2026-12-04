@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AntDesign" Version="1.6.2" />
+    <PackageReference Include="Blazor.LocalStorage.WebAssembly" Version="7.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="7.0.20" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="7.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="7.0.12" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\Shared.csproj" />
+  </ItemGroup>
+
+    <PropertyGroup>
+	    <BlazorWebAssemblyEnableAot>true</BlazorWebAssemblyEnableAot>
+	    <BlazorWebAssemblyEnableLinking>true</BlazorWebAssemblyEnableLinking>
+	    <PublishTrimmed>true</PublishTrimmed>
+	    <BlazorWebAssemblyEnableWasmThreads>true</BlazorWebAssemblyEnableWasmThreads>
+	    <BlazorWebAssemblyEnableWasmSIMD>true</BlazorWebAssemblyEnableWasmSIMD>
+		<DebugType>portable</DebugType>
+		<DebugSymbols>true</DebugSymbols>
+    </PropertyGroup>
+
+  <ItemGroup>
+    <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
+  </ItemGroup>
+
+</Project>
