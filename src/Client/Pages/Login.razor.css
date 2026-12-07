@@ -1,0 +1,269 @@
+﻿main {
+    width: 100vw;
+    height: 100vh;
+}
+
+.background-image-dellwood {
+    background-image: linear-gradient(160deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+/*For Demo Purposes*/
+/*body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}*/
+
+/*.carousel-images {
+    position: absolute;
+    width: 100.1%;
+    height: 100%;
+    overflow: hidden;
+    left: -2px;
+}*/
+
+/*.background-image-dellwood {
+    background-color:*/ /*#1E2F57*/ /*white;
+}*/
+
+.page-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    padding-left: 15%;
+    height: 100vh;
+    padding-bottom: 100px;
+    animation: moveUp 0.75s forwards;
+}
+
+.bg-dellwood-icon {
+    position: absolute;
+    bottom: 5%;
+    right: 5%;
+    width: 350px;
+    z-index: 1;
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 30px;
+    box-shadow: 4px 8px 8px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.form-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    background: white;
+    width: 500px;
+    border-radius: 30px;
+    padding: 30px 0;
+}
+
+.login-title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0px;
+}
+
+.dellwood-icon {
+    width: 220px;
+}
+
+
+.font-bold {
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--primaryColor);
+}
+
+.login-caption {
+    text-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.main-caption {
+    color: var(--primaryColor);
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    padding-bottom: 0px;
+}
+
+.sub-caption {
+    color: var(--primaryColor);
+    font-size: .9rem;
+    letter-spacing: 1px;
+    padding-bottom: 0px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: inline-block;
+    width: 100%; /* Ensures the container spans the full width */
+}
+
+    ::deep .input-with-icon .ant-input-prefix {
+        position: absolute;
+        left: 10px; /* Adjust based on your design */
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2; /* Ensure the image is above the input field */
+        pointer-events: none; /* Prevent image from blocking input */
+        width: 20px; /* Adjust based on your image size */
+        height: auto; /* Adjust based on your image size */
+    }
+
+
+
+.forgot-pass {
+    display: flex;
+    color: rgb(30, 47, 87);
+    justify-content: start;
+    margin: 5px 0 20px 15px;
+    text-decoration: none;
+    border: none !important;
+    background: white !important;
+}
+
+    .forgot-pass:hover {
+        text-decoration: underline;
+    }
+
+.btn {
+    margin: 0px 80px 20px 80px;
+    border-radius: 50px;
+    font-size: 15px;
+    padding: 5px 10px !important;
+}
+
+.clear {
+    border: 1px solid var(--primaryColor);
+    color: var(--primaryColor);
+    background-color: transparent !important;
+}
+
+.copyright-label {
+    display: flex;
+    font-size: 12px;
+    justify-content: center;
+    text-align: center;
+}
+
+.loading-indicator {
+    margin-left: 3px;
+    width: 20px;
+    margin-bottom: 2px;
+}
+
+::deep .ant-form-spin-wrapper{
+    width: 100%;
+}
+
+@media only screen and (max-width: 750px) {
+    .form-container, .image-container, .login-container, .dellwood-image {
+        max-width: 350px !important;
+    }
+
+    .page-container {
+        padding-left: 0px;
+        padding-bottom: 0;
+        justify-content: center;
+    }
+
+    .login-title-container {
+        flex-direction: column-reverse;
+        gap: 20px;
+        align-items: baseline;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        margin: 0px 60px 20px 60px;
+    }
+
+    .clear {
+        margin-top: 10px;
+    }
+
+    .copyright-label {
+        font-size: 10px;
+    }
+}
+
+
+@keyframes moveUp {
+    from {
+        transform: translateY(100px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+
+/* Override Ant Design */
+
+::deep .ant-input-affix-wrapper {
+    background-color: rgb(78, 88, 122);
+}
+
+::deep .ant-input-affix-wrapper-disabled,
+::deep .ant-input-affix-wrapper-disabled .ant-input[disabled] {
+    background: rgb(78, 88, 122);
+    -webkit-text-fill-color: rgb(78, 88, 122);
+    background-clip: text;
+}
+
+::deep .ant-input-affix-wrapper .ant-input {
+    margin-left: 10px !important;
+    padding-left: 10px !important;
+    background-color: rgba(255, 0, 0, 0.0);
+    -webkit-text-fill-color: rgba(221, 221, 255, 1);
+    background-clip: text;
+}
+
+
+    ::deep .ant-input-affix-wrapper .ant-input::placeholder {
+        -webkit-text-fill-color: rgba(221, 221, 255, 0.5);
+    }
+
+::deep .anticon.ant-input-clear-icon,
+::deep .ant-input-clear-icon {
+    color: rgba(221, 221, 255, 1) !important;
+}
+
+::deep .ant-input-password-icon.anticon {
+    color: rgba(221, 221, 255, 1) !important;
+}
+
+::deep .ant-alert {
+    margin-bottom: 15px
+}
+
+::deep .btn-primary {
+    background-color: rgba(30, 47, 87, 1);
+}
+
+    ::deep .btn-primary:hover {
+        background-color: rgba(30, 47, 87, 0.9);
+    }

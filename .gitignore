@@ -1,0 +1,13 @@
+
+bin/
+obj/
+
+.vscode/
+.vs/
+
+*.log
+*.pdb
+*.bak
+*.csproj.user
+Lemonsitos/.env
+/src/Lemonsitos/.env

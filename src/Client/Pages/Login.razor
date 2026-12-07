@@ -1,0 +1,76 @@
+﻿@inherits BaseBlazor;
+
+@page "/login"
+
+<PageTitle>Login</PageTitle>
+
+<main class="background-image-dellwood">
+
+    <div class="page-container">
+        <div class="login-container" @onkeypress="this.OnHandleKeyPress">
+
+            <div class="form-container px-5">
+                <div class="login-title-container py-4">
+                    <p class="font-bold"> LOGIN </p>
+                </div>
+
+                <div class="login-caption">
+                    <p class="main-caption mt-3"> Welcome! </p>
+                </div>
+                <Form Model="@loginModel" LabelColSpan="12" OnFinish="@HandleLogin" WrapperColSpan="24" Layout="FormLayout.Vertical">
+
+                    <FormItem>
+                        <div class="input-with-icon">
+                            <Input @bind-Value="@loginModel.Username"
+                                    Placeholder="Username"
+                                    OnInput="OnRemoveError"
+                                    Disabled=@(loading) 
+                                    AllowClear
+                                    Class="w-100 rounded-pill px-3" 
+                                    Prefix="@UserIcon" />
+                            </div>
+                    </FormItem>
+
+                    <FormItem>
+
+                        <div class="input-with-icon">
+                            <InputPassword @bind-Value="@loginModel.Password"
+                                        Placeholder="Password"
+                                        OnInput="OnRemoveError"
+                                        Disabled=@(loading)
+                                        Class="w-100 rounded-pill px-3"
+                                        Prefix="@KeyIcon" />
+                        </div>
+                    </FormItem>
+
+                    @if (ShowErrors)
+                    {
+                        <Alert Type="@AlertType.Error" Message="@Error" ShowIcon="true" />
+                    }
+
+                    <button type="button" @onclick="@( () => {})" class="forgot-pass">Forgot Password?</button>
+
+                    <FormItem>
+                        <div class="d-flex btn-group mt-3">
+                            <button type="submit" class="btn btn-primary d-flex justify-content-center mt-3" disabled=@(this.loading == true)>
+                                @if (this.loading)
+                                {
+                                    <span> LOGGING IN </span>
+                                    @* <img src="./assets/loading.gif" class="loading-indicator"> *@
+                                }
+                                else
+                                {
+                                    <span class="btn-text"> LOGIN </span>
+                                }
+                            </button>
+                        </div>
+                    </FormItem>
+
+                </Form>
+                @* <div class="d-flex justify-content-center w-100">
+                    <span class="copyright-label"> AQUA by Dellwood © 2024 All Rights Reserved</span>
+                </div> *@
+            </div>
+        </div>
+    </div>
+</main>
