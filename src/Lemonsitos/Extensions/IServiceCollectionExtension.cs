@@ -25,9 +25,9 @@ namespace Lemonsitos.Extensions
 					ValidateLifetime = true,
 					ValidateIssuerSigningKey = true,
 
-					ValidIssuer = builder.Configuration["Jwt:Issuer"],
-					ValidAudience = builder.Configuration["Jwt:Audience"],
-					IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+					ValidIssuer = builder.Configuration["JWT_ISSUER"],
+					ValidAudience = builder.Configuration["JWT_AUDIENCE"],
+					IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT_KEY"]))
 				};
 			})
 			.AddCookie(AppEnum.MyCookie.ToString(), options =>

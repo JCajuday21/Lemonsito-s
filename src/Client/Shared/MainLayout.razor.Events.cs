@@ -13,30 +13,30 @@ namespace Client.Shared
             AuthenticationState authenticationState = await customAuthenticationStateProvider.GetAuthenticationStateAsync();
             ClaimsPrincipal user = authenticationState?.User!;
 
-            if (user.Identity == null)
-            {
-                navigationManager.NavigateTo("/login", true);
-            }
+            //if (user.Identity == null)
+            //{
+            //    navigationManager.NavigateTo("/login", true);
+            //}
 
-            if (user.Identity?.IsAuthenticated == true)
-            {
-                // Access claims
-                //foreach (var claim in user.Claims)
-                //{
-                //    UserClaims.Add((claim.Type, claim.Value));
-                //}
+            //if (user.Identity?.IsAuthenticated == true)
+            //{
+            //    // Access claims
+            //    //foreach (var claim in user.Claims)
+            //    //{
+            //    //    UserClaims.Add((claim.Type, claim.Value));
+            //    //}
 
-                //var userInfo = UserClaims.FirstOrDefault(c => c.Type == "UserInfo");
+            //    //var userInfo = UserClaims.FirstOrDefault(c => c.Type == "UserInfo");
 
-                //if (userInfo != default)
-                //{
-                //    string userInfoJson = userInfo.Value;
-                //    UserInfo tmpUserInfo = JsonConvert.DeserializeObject<UserInfo>(userInfoJson)!;
-                //    SetModelData.Set<UserInfo>(this.userInfo, tmpUserInfo);
-                //}
+            //    //if (userInfo != default)
+            //    //{
+            //    //    string userInfoJson = userInfo.Value;
+            //    //    UserInfo tmpUserInfo = JsonConvert.DeserializeObject<UserInfo>(userInfoJson)!;
+            //    //    SetModelData.Set<UserInfo>(this.userInfo, tmpUserInfo);
+            //    //}
 
-                //navigationManager.NavigateTo("/");
-            }
+            //    //navigationManager.NavigateTo("/");
+            //}
         }
     }
 }
