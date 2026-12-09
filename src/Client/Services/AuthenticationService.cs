@@ -85,14 +85,14 @@ namespace Client.Services
 
         public async Task<bool> ValidateToken()
         {
-            var url = new UrlFactory().Init(this.BaseEndPoint, "validate-access-token").Create();
+            var url = new UrlFactory().Init($"{this.BaseEndPoint}/token", "validate").Create();
 
             return await this.GetAsync<bool>(url);
         }
 
         public async Task<RefreshJwtResult> RefreshToken()
         {
-            var url = new UrlFactory().Init(this.BaseEndPoint, "refresh-token").Create();
+            var url = new UrlFactory().Init($"{this.BaseEndPoint}/token", "refresh").Create();
 
             var result = await this.GetAsync<RefreshJwtResult>(url);
 
@@ -192,11 +192,11 @@ namespace Client.Services
         //    return passwordAdminResult;
         //}
 
-        public async Task UpdateLastLoginDate(string? email)
-        {
-            string url = string.Format("api/Login/UpdateLastLoginDate?Email={0}", email);
-            var request = new HttpRequestMessage(HttpMethod.Post, url);
-            HttpResponseMessage result = await this.httpClient.SendAsync(request);
-        }
+        //public async Task UpdateLastLoginDate(string? email)
+        //{
+        //    string url = string.Format("api/Login/UpdateLastLoginDate?Email={0}", email);
+        //    var request = new HttpRequestMessage(HttpMethod.Post, url);
+        //    HttpResponseMessage result = await this.httpClient.SendAsync(request);
+        //}
     }
 }

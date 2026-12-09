@@ -45,7 +45,7 @@ namespace Lemonsitos.Controllers
 
 			if (result.IsSuccess == true)
 				base.SetRefreshToken(result.RefreshToken!);
-
+			
             return Ok(result);
         }
 
@@ -75,19 +75,6 @@ namespace Lemonsitos.Controllers
 			return Ok(signup.Message);
 		}
 
-   //     [HttpGet, Route("refresh-token")]
-   //     public async Task<IActionResult> Refresh()
-   //     {
-   //         var result = await new Refresh(_userManager, _config, _dbContext).HanldeRefresh(this.RefreshToken);
-
-			//if (result.IsSuccess == false)
-			//{
-			//	base.DeleteRefreshToken();
-   //         }
-
-			//return Ok(result);
-   //     }
-
         [HttpPost, Route("logout")]
         public async Task<IActionResult> Logout()
         {
@@ -95,8 +82,5 @@ namespace Lemonsitos.Controllers
 
             return Ok(result);
         }
-
-        [HttpGet, Route("validate-access-token")]
-		public IActionResult ValidateToken() => Ok(true);
     }
 }

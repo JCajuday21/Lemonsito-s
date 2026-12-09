@@ -13,7 +13,7 @@ namespace Lemonsitos.Controllers
         protected string BearerToken
 		{ 
 			get { return HttpContext.Request.Headers.Authorization.FirstOrDefault()
-					.Replace("Bearer ", string.Empty, StringComparison.OrdinalIgnoreCase).Trim() ?? string.Empty; }
+					.Replace("Bearer", string.Empty, StringComparison.OrdinalIgnoreCase).Trim() ?? string.Empty; }
 		}
 
         protected string RefreshToken

@@ -1,6 +1,6 @@
 ﻿namespace Shared.Model
 {
-	public class LoginResult
+	public class LoginResult 
 	{
 		public int? UserID { get; set; }
 		public string? LastName { get; set; }
